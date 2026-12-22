@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your business customers with Inventra.">
+    <title>Customers | Inventra</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/customers.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <h2>Inventra</h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="customers.html" class="nav-link active">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="suppliers.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="expenses.html" class="nav-link">
+                <span class="nav-icon">₦</span>
+                <span>Expenses</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <h4>Grow Your Business</h4>
+                <p>Manage your inventory smarter with Inventra.</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">U</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+<main class="main-content">
+    <div class="page-header">
+        <h1>Customers</h1>
+        <p>Manage your business customers and their information.</p>
+        <button class="btn-primary" id="addCustomerBtn">+ Add Customer</button>
+    </div>
+
+    <section class="stat-grid">
+        <div class="stat-card">
+            <span>Total Customers</span>
+            <h2 id="totalCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Active Customers</span>
+            <h2 id="activeCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>New Customers This Month</span>
+            <h2 id="newCustomers">0</h2>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <h2>Customer Directory</h2>
+            <p>View and Manage your registered customers.</p>
+        </div>
+
+        <div class="table-toolbar">
+            <input
+            type="text"
+            id="customerSearch"
+            placeholder="Search customers by name, phone or email...">
+            <select id="customerStatusFilter">
+                <option value="all">All Customers</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Customer Type</th>
+                        <th>Date Added</th>
+                        <th>Total Spent</th>
+                        <th>Purchases</th>
+                        <th>Last Purchase</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+            <p>© 2026 Inventra. Smarter Business. Bigger Growth.</p>
+            <span>Business Management System</span>
+        </footer>
+</main>
+
+<div class="modal-overlay" id="customerModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="customerModalTitle">Add Customer</h2>
+
+            <button type="button" id="closeCustomerModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="customerForm">
+
+            <div class="form-group">
+                <label for="customerName">Customer Name *</label>
+                <input type="text" id="customerName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">Phone Number *</label>
+                <input type="tel" id="customerPhone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail">
+            </div>
+
+            <div class="form-group">
+                <label for="customerType">Customer Type</label>
+                <select id="customerType">
+                    <option value="Retail">Retail</option>
+                    <option value="Wholesale">Wholesale</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="customerAddress">Address</label>
+                <textarea id="customerAddress" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="customerNotes">Notes</label>
+                <textarea id="customerNotes" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="customerStatus">Status</label>
+                <select id="customerStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelCustomerForm">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    Save Customer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="modal-overlay" id="customerHistoryModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="customerHistoryTitle">Customer</h2>
+            <button type="button" id="closeCustomerHistory">&times;</button>
+        </div>
+        <div id="customerHistoryContent"></div>
+        <div class="form-actions">
+            <button type="button" id="closeCustomerHistoryBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="customerProfileModal">
+<div class="modal">
+    <div class="modal-header">
+        <h2 id="customerProfileTitle">Customer Profile</h2>
+        <button type="button" id="closeCustomerProfile">&times;</button>
+    </div>
+    <div id="customerProfileContent"></div>
+    <div class="form-actions">
+        <button type="button" id="closeCustomerProfileBtn">Close</button>
+    </div>
+</div>
+</div>
+
+<div class="modal-overlay" id="customerReceiptModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="customerReceiptTitle">Sale Receipt</h2>
+            <button type="button" id="closeCustomerReceipt">&times;</button>
+        </div>
+        <div id="customerReceiptContent"></div>
+        <div class="form-actions">
+            <button type="button" id="printCustomerReceiptBtn">Print Receipt</button>
+            <button type="button" id="closeCustomerReceiptBtn">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/customers.js"></script>
+</body>
+</html>

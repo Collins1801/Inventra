@@ -1,0 +1,810 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #F3F4F6;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #A5B0C5;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #7257F5;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #6045DB;
+    transform: translateY(-2px);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: #7257F5;
+    transform: translateY(-3px);
+}
+
+.stat-card span {
+    color: #A5B0C5;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #F3F4F6;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.content-section {
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.section-header {
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    color: #F3F4F6;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: #A5B0C5;
+    font-size: 13px;
+}
+
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-toolbar input,
+.table-toolbar select {
+    background: #0B1020;
+    border: 1px solid #35435E;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #F3F4F6;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.table-toolbar input {
+    flex: 1;
+}
+
+.table-toolbar select {
+    min-width: 170px;
+}
+
+.table-toolbar input:focus,
+.table-toolbar select:focus {
+    border-color: #7257F5;
+    box-shadow: 0 0 0 3px rgba(114, 87, 245, 0.12);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+    table-layout: fixed;
+}
+
+.table-container th {
+    text-align: left;
+    color: #A5B0C5;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 8px;
+    border-bottom: 1px solid #293650;
+    white-space: normal;
+}
+
+.table-container td {
+    color: #F3F4F6;
+    font-size: 13px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #293650;
+    overflow-wrap: break-word;
+}
+
+.table-container tbody tr:hover {
+    background: rgba(114, 87, 245, 0.05);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.active {
+    background: rgba(54, 211, 153, 0.12);
+    color: #36D399;
+}
+
+.status-badge.inactive {
+    background: rgba(248, 113, 113, 0.12);
+    color: #F87171;
+}
+
+.edit-customer-btn,
+.delete-customer-btn {
+   display: block;
+   width: 100%;
+   max-width: 75px;
+   border: none;
+   border-radius: 6px;
+   padding: 8px 10px;
+   font-size: 11px;
+   font-weight: 600;
+   cursor: pointer;
+   margin: 0 auto 8px;
+}
+
+.edit-customer-btn {
+    background: rgba(114, 87, 245, 0.15);
+    color: #B6A1FF;
+}
+
+.edit-customer-btn:hover {
+    background: #7257F5;
+    color: #FFFFFF;
+}
+
+.delete-customer-btn {
+    background: rgba(248, 113, 113, 0.12);
+    color: #F87171;
+}
+
+.delete-customer-btn:hover {
+    background: #F87171;
+    color: #FFFFFF;
+}
+
+#customerModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+#customerModal .modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+#customerModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#customerModal .modal-header h2 {
+    color: #F3F4F6;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+}
+
+#closeCustomerModal {
+    background: transparent;
+    border: none;
+    color: #A5B0C5;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#closeCustomerModal:hover {
+    color: #F87171;
+}
+
+#customerForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+#customerForm label {
+    color: #A5B0C5;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#customerForm input,
+#customerForm select,
+#customerForm textarea {
+    width: 100%;
+    background: #0B1020;
+    border: 1px solid #35435E;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #F3F4F6;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+#customerForm input:focus,
+#customerForm select:focus,
+#customerForm textarea:focus {
+    border-color: #7257F5;
+    box-shadow: 0 0 0 3px rgba(114, 87, 245, 0.12);
+}
+
+#customerForm textarea {
+    resize: vertical;
+}
+
+#customerForm .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#cancelCustomerForm {
+    background: #293650;
+    color: #F3F4F6;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#cancelCustomerForm:hover {
+    background: #35435E;
+}
+
+@media (max-width: 900px) {
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .table-toolbar {
+        flex-direction: column;
+    }
+
+    .table-toolbar select {
+        width: 100%;
+    }
+    .table-container table {
+        min-width: 950px;
+        table-layout: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        padding: 16px;
+    }
+}
+.view-customer-history-btn {
+    display: block;
+    width: 100%;
+    max-width: 75px;
+    background: rgba(54, 211, 153, 0.12);
+    color: #36D399;
+    border: none;
+    padding: 8px 5px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 auto 8px;
+}
+.view-customer-history-btn:hover {
+    background: #36D399;
+    color: #0B1020;
+}
+#customerHistoryModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+#customerHistoryModal #customerHistoryContent {
+    color: #F3F4F6;
+    font-size: 13px;
+    overflow-x: auto;
+}
+#customerHistoryModal #customerHistoryContent table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+#customerHistoryModal #customerHistoryContent th,
+#customerHistoryModal #customerHistoryContent td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #293650;
+    font-size: 12px;
+}
+#customerHistoryModal #customerHistoryContent th {
+    color: #A5B0C5;
+}
+#closeCustomerHistory, #closeCustomerHistoryBtn {
+    cursor: pointer;
+}
+#customerHistoryModal .modal {
+    width: 100%;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+#closeCustomerHistory {
+    background: transparent;
+    border: none;
+    color: #A5B0C5;
+    font-size: 28px;
+    font-weight: 400;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#closeCustomerHistory:hover {
+    background: rgba(248, 113, 113, 0.12);
+    color: #F87171;
+}
+
+#closeCustomerHistoryBtn {
+    background: #293650;
+    color: #F3F4F6;
+    border: 1px solid #35435E;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#closeCustomerHistoryBtn:hover {
+    background: #35435E;
+    border-color: #7257F5;
+}
+
+#customerHistoryModal .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+.view-customer-profile-btn {
+    display: block;
+    width: 100%;
+    max-width: 75px;
+    background: rgba(251, 191, 36, 0.12);
+    color: #FBBF24;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 5px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 auto 8px;
+}
+.view-customer-profile-btn:hover {
+    background: #FBBF24;
+    color: #0B1020;
+}
+#customerProfileModal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+    overflow-y: auto;
+}
+#closeCustomerProfile {
+    background: #293650;
+    color: #F3F4F6;
+    border: 1px solid #35435E;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#closeCustomerProfile:hover {
+    background: #F87171;
+    color: #FFFFFF;
+}
+#closeCustomerProfileBtn {
+    background: #7257F5;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#closeCustomerProfileBtn:hover {
+    background: #6045DB;
+    transform: translateY(-2px);
+}
+#customerProfileModal .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+#customerProfileModal .modal {
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+#customerProfileContent {
+    color: #F3F4F6;
+    font-size: 14px;
+}
+.customer-profile-section {
+    background: #0B1020;
+    border: 1px solid #293650;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+.customer-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.customer-profile-item span {
+    display: block;
+    color: #A5B0C5;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+.customer-profile-item strong {
+    color: #F3F4F6;
+    font-size: 14px;
+    overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+    #customerProfileModal .modal {
+        padding: 20px;
+    }
+    .customer-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.view-customer-receipt-btn {
+    background: rgba(114, 87, 245, 0.15);
+    color: #B6A1FF;
+    border: 1px solid rgba(114, 87, 245, 0.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.view-customer-receipt-btn:hover {
+    background: #7257F5;
+    color: #FFFFFF;
+}
+#customerReceiptModal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 3000;
+    overflow-y: auto;
+}
+
+#customerReceiptModal .modal {
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #172238;
+    border: 1px solid #293650;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+#customerReceiptContent {
+    color: #F3F4F6;
+    font-size: 14px;
+}
+
+.customer-receipt-section {
+    background: #0B1020;
+    border: 1px solid #293650;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.customer-receipt-section h3 {
+    color: #B6A1FF;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.customer-receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.customer-receipt-table th,
+.customer-receipt-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #293650;
+    font-size: 12px;
+}
+
+.customer-receipt-table th {
+    color: #A5B0C5;
+}
+
+.customer-receipt-total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #36D399;
+}
+
+#closeCustomerReceipt,
+#printCustomerReceiptBtn,
+#closeCustomerReceiptBtn {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #customerReceiptModal .modal {
+        padding: 20px;
+    }
+
+    .customer-receipt-table {
+        min-width: 500px;
+    }
+
+    #customerReceiptContent {
+        overflow-x: auto;
+    }
+}
+#closeCustomerReceipt {
+    background: rgba(248, 113, 113, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#closeCustomerReceipt:hover {
+    background: #F87171;
+    color: #FFFFFF;
+    transform: rotate(90deg);
+}
+
+#printCustomerReceiptBtn {
+    background: #7257F5;
+    color: #FFFFFF;
+    border: 1px solid #7257F5;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#printCustomerReceiptBtn:hover {
+    background: #6045DF;
+    box-shadow: 0 5px 18px rgba(114, 87, 245, 0.3);
+    transform: translateY(-2px);
+}
+
+#closeCustomerReceiptBtn {
+    background: #253249;
+    color: #F3F4F6;
+    border: 1px solid #34435D;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#closeCustomerReceiptBtn:hover {
+    background: #34435D;
+    border-color: #64748B;
+    transform: translateY(-2px);
+}
+@media (max-width: 600px) {
+    #customerSearch,
+    #customerStatusFilter {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    #customerSearch {
+        margin-bottom: 12px;
+    }
+}
+@media (max-width: 600px) {
+    .content-section {
+        overflow-x: auto;
+    }
+    .content-section table {
+        min-width: 900px;
+    }
+    .content-section th,
+    .content-section td {
+        white-space: nowrap;
+    }
+}
+@media (max-width: 600px) {
+    #addCustomerBtn {
+        width: 100%;
+        max-width: 100%;
+        padding: 14px;
+        font-size: 14px;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+}
+@media (max-width: 600px) {
+    #customerModal .modal,
+    #customerHistoryModal .modal,
+    #customerProfileModal .modal,
+    #customerReceiptModal .modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        padding: 18px;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+    #customerModal .form-grid {
+        grid-template-columns: 1fr;
+    }
+    #customerModal .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #customerModal .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .stat-card {
+        min-width: 0;
+        padding: 16px;
+    }
+    .stat-card h2 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+}

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inventra - Smarter business and inventory management.">
+
+    <title>Inventra | Business Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">I</div>
+                <span>inventra</span>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon">◫</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="pages/products.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="pages/inventory.html" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Inventory</span>
+                </a>
+
+                <a href="pages/sales.html" class="nav-link">
+                    <span class="nav-icon">↗</span>
+                    <span>Sales</span>
+                </a>
+
+                <a href="pages/customers.html" class="nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="pages/suppliers.html" class="nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span>Suppliers</span>
+                </a>
+
+                <a href="pages/expenses.html" class="nav-link">
+                    <span class="nav-icon">₦</span>
+                    <span>Expenses</span>
+                </a>
+
+                <a href="pages/reports.html" class="nav-link">
+                    <span class="nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label tools-label">PREFERENCES</div>
+
+            <nav class="sidebar-nav">
+                <a href="pages/settings.html" class="nav-link">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">✦</div>
+                    <h3>Grow your business</h3>
+                    <p>Discover smarter ways to manage your operations.</p>
+                    <button type="button">Explore features</button>
+                </div>
+
+                <div class="sidebar-profile">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Admin User</strong>
+                        <span>Business Owner</span>
+                    </div>
+                    <span class="profile-menu">•••</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <div>
+                        <p class="breadcrumb">Pages / Dashboard</p>
+                        <h2>Dashboard Overview</h2>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input type="search" placeholder="Search anything...">
+                        <span class="search-shortcut">⌘ K</span>
+                    </label>
+
+                    <button class="icon-button" type="button" aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-date">
+                        <span>▦</span>
+                        <span>Today</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Welcome back, Admin </h1>
+                        <p>Here's what's happening with your business today.</p>
+                    </div>
+
+                    <button class="primary-button" type="button">
+                        + Add New Product
+                    </button>
+                </div>
+
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <span class="stat-icon purple">▦</span>
+                        </div>
+                        <h2 id="totalProducts">0</h2>
+                        <p class="stat-description">Products in your catalogue</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Revenue</span>
+                            <span class="stat-icon green">↗</span>
+                        </div>
+                        <h2 id="totalRevenue">₦0.00</h2>
+                        <p class="stat-description">Revenue from recorded sales</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Gross Profit</span>
+                            <span class="stat-icon blue">◈</span>
+                        </div>
+                        <h2 id="grossProfit">₦0.00</h2>
+                        <p class="stat-description">Profit before operating expenses</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Low Stock Alerts</span>
+                            <span class="stat-icon orange">!</span>
+                        </div>
+                        <h2 id="lowStockCount">0</h2>
+                        <p class="stat-description">Products needing restocking</p>
+                    </article>
+
+                </section>
+
+                <section class="analytics-grid">
+
+                    <article class="dashboard-card sales-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Sales Performance</h3>
+                                <p>Monitor your business revenue</p>
+                            </div>
+
+                            <select aria-label="Sales period">
+                                <option>This week</option>
+                                <option>This month</option>
+                                <option>This year</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-placeholder">
+                            <div class="chart-message">
+                                <span>Sales chart will appear here</span>
+                                <small>We'll connect the analytics later.</small>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="dashboard-card inventory-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Inventory Overview</h3>
+                                <p>Current stock distribution</p>
+                            </div>
+                        </div>
+
+                        <div class="inventory-placeholder">
+                            <div class="inventory-circle">
+                                <div>
+                                    <strong>0</strong>
+                                    <span>Products</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inventory-legend">
+                            <span><i class="legend-dot available"></i> In Stock</span>
+                            <span><i class="legend-dot low"></i> Low Stock</span>
+                            <span><i class="legend-dot out"></i> Out of Stock</span>
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <section class="bottom-grid">
+
+                    <article class="dashboard-card activity-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Latest business transactions and updates</p>
+                            </div>
+
+                            <a href="#" class="view-link">View all</a>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">◷</div>
+                            <h4>No recent activity</h4>
+                            <p>Your latest business activities will appear here.</p>
+                        </div>
+                    </article>
+
+
+                    <article class="dashboard-card quick-actions-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Common business tasks</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <button type="button" class="quick-action">
+                                <span class="action-icon purple">+</span>
+                                <span>Add Product</span>
+                                <span class="action-arrow">→</span>
+                            </button>
+
+                            <button type="button" class="quick-action">
+                                <span class="action-icon green">↗</span>
+                                <span>Record Sale</span>
+                                <span class="action-arrow">→</span>
+                            </button>
+
+                            <button type="button" class="quick-action">
+                                <span class="action-icon orange">↓</span>
+                                <span>Stock In</span>
+                                <span class="action-arrow">→</span>
+                            </button>
+
+                            <button type="button" class="quick-action">
+                                <span class="action-icon blue">▤</span>
+                                <span>View Reports</span>
+                                <span class="action-arrow">→</span>
+                            </button>
+
+                        </div>
+                    </article>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 Inventra. Smarter Business Management.</p>
+                    <span>Designed for better business decisions.</span>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="./js/storage.js"></script>
+    <script src="./js/app.js"></script>
+
+</body>
+</html>

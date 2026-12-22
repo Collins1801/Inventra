@@ -1,0 +1,116 @@
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.settings-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-form-grid label {
+    color: #B8C2D9;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.settings-form-grid input,
+.settings-form-grid select {
+    width: 100%;
+    padding: 13px 15px;
+    background: #0B1020;
+    border: 1px solid #2A3550;
+    border-radius: 10px;
+    color: #F3F4F6;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.settings-form-grid input:focus,
+.settings-form-grid select:focus {
+    border-color: #7257F5;
+    box-shadow: 0 0 0 3px rgba(114, 87, 245, 0.12);
+}
+
+.settings-form-grid select option {
+    background: #172238;
+    color: #F3F4F6;
+}
+
+.settings-form-grid input::placeholder {
+    color: #69758F;
+}
+
+.settings-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.settings-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: #0B1020;
+    border: 1px solid #25314A;
+    border-radius: 12px;
+}
+
+.settings-info-item span {
+    color: #8F9BB5;
+    font-size: 13px;
+}
+
+.settings-info-item strong {
+    color: #F3F4F6;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+
+    .settings-form-grid,
+    .settings-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-form-grid {
+        gap: 18px;
+    }
+
+    .settings-info-item {
+        padding: 17px;
+    }
+
+}
+
+#businessSettingsForm .btn-primary,
+#generalSettingsForm .btn-primary {
+    padding: 13px 22px;
+    background: #7257F5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#businessSettingsForm .btn-primary:hover,
+#generalSettingsForm .btn-primary:hover {
+    background: #6045E5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(114, 87, 245, 0.25);
+}
+
+#businessSettingsForm .btn-primary:active,
+#generalSettingsForm .btn-primary:active {
+    transform: translateY(0);
+}

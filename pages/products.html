@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your business products with Inventra.">
+    <title>Products | Inventra</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/products.css">
+</head>
+
+<body>
+
+<div id="app">
+
+     <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <h2>Inventra</h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-link active">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="suppliers.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="expenses.html" class="nav-link">
+                <span class="nav-icon">₦</span>
+                <span>Expenses</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <h4>Grow Your Business</h4>
+                <p>Manage your inventory smarter with Inventra.</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">U</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Inventra</span>
+                <span>/</span>
+                <strong>Products</strong>
+            </div>
+
+            <div class="topbar-right">
+                <input
+                    type="search"
+                    class="search-input"
+                    placeholder="Search anything..."
+                >
+
+                <button class="notification-btn" type="button">
+                    ♧
+                </button>
+
+                <span class="date-label">Business Workspace</span>
+            </div>
+
+        </header>
+
+        <section class="dashboard-content products-page">
+
+            
+            <div class="products-heading">
+
+                <div>
+                    <span class="page-eyebrow">INVENTORY MANAGEMENT</span>
+                    <h1>Products</h1>
+                    <p>Manage, organise and monitor all your business products.</p>
+                </div>
+
+                <button class="primary-btn" type="button" id="addProductBtn">
+                    + Add New Product
+                </button>
+
+            </div>
+
+        
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="productCount">0</h2>
+                    <small>Registered products</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Stock Units</span>
+                    <h2 id="totalStockUnits">0</h2>
+                    <small>Units currently available</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Low Stock</span>
+                    <h2 id="productLowStock">0</h2>
+                    <small>Products needing attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Out of Stock</span>
+                    <h2 id="outOfStock">0</h2>
+                    <small>Products unavailable</small>
+                </div>
+
+            </div>
+
+           <section class="dashboard-card add-product-form" id="addProductForm" hidden>
+
+    <div class="form-heading">
+        <div>
+            <h2>Add New Product</h2>
+            <p>Enter your product information below.</p>
+        </div>
+
+        <button type="button" id="closeProductForm" class="close-form-btn">
+            &times;
+        </button>
+    </div>
+
+    <form id="productForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="productName">Product Name *</label>
+                <input type="text" id="productName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productSKU">SKU *</label>
+                <input type="text" id="productSKU" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productBarcode">Barcode</label>
+                <input type="text" id="productBarcode">
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">Category *</label>
+                <input type="text" id="productCategory" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productSupplier">Supplier</label>
+                <input type="text" id="productSupplier">
+            </div>
+
+            <div class="form-group">
+                <label for="productCost">Cost Price *</label>
+                <input type="number" id="productCost" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Selling Price *</label>
+                <input type="number" id="productPrice" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productQuantity">Initial Stock Quantity *</label>
+                <input type="number" id="productQuantity" min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lowStockThreshold">Low Stock Alert Level *</label>
+                <input type="number" id="lowStockThreshold" min="0" step="1" value="5" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="productImage">Product Image</label>
+                <input type="file" id="productImage" accept="image/*">
+                <div class="image-preview" id="productImagePreview" hidden>
+                    <img id="productPreviewImg" src="" alt="Product image preview">
+                    <p>Product image preview</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="secondary-btn" id="cancelProductForm">
+                Cancel
+            </button>
+
+            <button type="submit" class="primary-btn">
+                Save Product
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+
+        
+            <section class="dashboard-card product-list-card">
+
+                <div class="product-list-heading">
+                    <div>
+                        <h2>All Products</h2>
+                        <p>Your complete product catalogue</p>
+                    </div>
+
+                    <button class="secondary-btn" type="button" id="exportProductsBtn">
+                        Export Products
+                    </button>
+                    <button class="secondary-btn" type="button" id="importProductsBtn">
+                        Import Products
+                    </button>
+                   <button type="button" class="primary-btn" id="backupDataBtn">
+                   <span>↓</span> Download Backup
+                   </button>
+
+                   <button type="button" class="primary-btn" id="restoreDataBtn">
+                   <span>↻</span> Restore Backup
+                   </button>
+                    <input
+                    type="file"
+                    id="restoreDataFile"
+                    accept=".json,application/json" hidden>
+
+                    <input type="file"
+                    id="importProductsFile"
+                    accept=".csv, text/csv" hidden>
+                </div>
+
+                <div class="product-toolbar">
+
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Search by product name or SKU..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <select id="stockFilter">
+                        <option value="">All Stock Levels</option>
+                        <option value="in-stock">In Stock</option>
+                        <option value="low-stock">Low Stock</option>
+                        <option value="out-of-stock">Out of Stock</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="products-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU / Barcode</th>
+                                <th>Category</th>
+                                <th>Cost Price</th>
+                                <th>Selling Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsTableBody">
+
+                            <tr>
+                                <td colspan="8" class="empty-products">
+                                    No products registered yet.
+                                    Add your first product to get started.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 Inventra. Smarter Business. Bigger Growth.</p>
+            <span>Business Management System</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="product-modal" id="productDetailsModal" hidden>
+    <div class="product-modal-overlay" id="closeProductModal"></div>
+    <div class="product-modal-content">
+        <div class="product-modal-header">
+            <div>
+                <span class="page-eyebrow">PRODUCT INFORMATION</span>
+                <h2>Product Details</h2>
+                <p>View complete information about this product.</p>
+            </div>
+            <button type="button" class="close-form-btn" id="closeProductDetails">&times;</button>
+        </div>
+        <div class="product-details-body">
+            <div class="product-details-main">
+                <h3 id="detailProductName">Product Name</h3>
+                <span id="detailProductStatus" class="stock-status">In Stock</span>
+            </div>
+            <div class="product-details-grid">
+                <div class="detail-item"> <span>SKU</span>
+                    <strong id="detailSKU">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Barcode</span>
+                    <strong id="detailBarcode">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Category</span>
+                    <strong id="detailCategory">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Supplier</span>
+                    <strong id="detailSupplier">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Cost Price</span>
+                    <strong id="detailCostPrice">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Stock Quantity</span>
+                    <strong id="detailStock">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Selling Price</span>
+                    <strong id="detailSellingPrice">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Low Stock Alert Level</span>
+                    <strong id="detailThreshold">-</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Date Added</span>
+                    <strong id="detailDateAdded">-</strong>
+                </div>
+            </div>
+        </div>
+        <div class="product-modal-footer">
+            <button type="button" class="secondary-btn" id="closeDetailsFooter">Close</button>
+        </div>
+    </div>
+</div>
+<script src="../js/storage.js"></script>
+<script src="../js/product.js"></script>
+</body>
+</html>

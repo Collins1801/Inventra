@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your business products with Inventra.">
+    <title>Sales | Inventra</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sales.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div id="app">
+
+        <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <h2>Inventra</h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="sales.html" class="nav-link active">
+                <span class="nav-icon">↗</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="suppliers.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="expenses.html" class="nav-link">
+                <span class="nav-icon">₦</span>
+                <span>Expenses</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <h4>Grow Your Business</h4>
+                <p>Manage your inventory smarter with Inventra.</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">U</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+    <section class="page-header">
+        <div>
+            <h1>Sales</h1>
+            <p>Manage transactions, track revenue and monitor sales performance.</p>
+        </div>
+
+        <button class="primary-btn" id="newSaleBtn">
+            + New Sale
+        </button>
+    </section>
+
+    <section class="sales-stats-grid">
+
+        <div class="sales-stat-card">
+            <div class="stat-icon">💰</div>
+            <p>Total Revenue</p>
+            <h2 id="salesTotalRevenue">₦0.00</h2>
+            <span>Revenue from completed sales</span>
+        </div>
+
+        <div class="sales-stat-card">
+            <div class="stat-icon">📈</div>
+            <p>Gross Profit</p>
+            <h2 id="salesGrossProfit">₦0.00</h2>
+            <span>Profit from completed sales</span>
+        </div>
+
+        <div class="sales-stat-card">
+            <div class="stat-icon">🧾</div>
+            <p>Total Transactions</p>
+            <h2 id="salesTotalTransactions">0</h2>
+            <span>Recorded sales transactions</span>
+        </div>
+
+        <div class="sales-stat-card">
+            <div class="stat-icon">🛒</div>
+            <p>Items Sold</p>
+            <h2 id="salesItemsSold">0</h2>
+            <span>Total units sold</span>
+        </div>
+
+    </section>
+
+    <section class="sales-section">
+        <div class="section-header">
+            <h2>Payment Summary</h2>
+            <p>Revenue breakdown by payment method.</p>
+        </div>
+
+        <div class="payment-summary-grid">
+            <div class="payment-summary-card">
+                <span>Cash Payments</span>
+                <h3 id="cashPaymentTotal">₦0.00</h3>
+            </div>
+
+            <div class="payment-summary-card">
+                <span>Bank Transfers</span>
+                <h3 id="bankTransferTotal">₦0.00</h3>
+            </div>
+
+            <div class="payment-summary-card">
+                <span>Card Payments</span>
+                <h3 id="cardPaymentTotal">₦0.00</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="sales-section">
+        <div class="section-header">
+            <h2>Sales Performance</h2>
+            <p>Revenue over the last 7 days</p>
+        </div>
+
+        <div class="sales-chart-container">
+            <canvas id="salesPerformanceChart"></canvas>
+        </div>
+    </section>
+
+    <section class="sales-section" id="newSaleSection">
+
+        <div class="section-header">
+            <div>
+                <h2>Create New Sale</h2>
+                <p>Add products and complete a customer transaction.</p>
+            </div>
+        </div>
+
+        <div class="pos-layout">
+
+            <div class="pos-products">
+
+                <div class="pos-toolbar">
+                    <input
+                        type="text"
+                        id="posProductSearch"
+                        placeholder="Search products by name or SKU..."
+                    >
+
+                    <select id="posCategoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="pos-product-grid" id="posProductGrid">
+                    <div class="empty-state">
+                        <p>No products available.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div class="pos-cart">
+
+                <div class="cart-header">
+                    <h3>Current Sale</h3>
+                    <span id="cartItemCount">0 items</span>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <div class="empty-state">
+                        <p>Your cart is empty.</p>
+                    </div>
+                </div>
+
+                <div class="cart-customer">
+
+                    <label for="saleCustomer">Customer</label>
+
+                    <select id="saleCustomer">
+                        <option value="">Walk-in Customer</option>
+                    </select>
+
+                    <label for="salePaymentMethod">Payment Method</label>
+
+                    <select id="salePaymentMethod">
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="POS">POS</option>
+                        <option value="Card">Card</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+                <div class="cart-summary">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="cartSubtotal">₦0.00</strong>
+                    </div>
+
+                    <div class="cart-summary-row">
+                        <label for="cartDiscountInput">Discount (₦)</label>
+                        <input 
+                        type="number"
+                        id="cartDiscountInput"
+                        value="0"
+                        min="0
+                        step=0.01"
+                        placeholder="Enter discount">
+                        <strong id="cartDiscount">₦0.00</strong>
+                    </div>
+
+                    <div class="cart-total">
+                        <span>Total</span>
+                        <strong id="cartTotal">₦0.00</strong>
+                    </div>
+
+                </div>
+
+                <button type="button" class="complete-sale-btn" id="completeSaleBtn">
+                    Complete Sale
+                </button>
+
+                <button type="button" class="clear-cart-btn" id="clearCartBtn">
+                    Clear Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sales-section">
+
+        <div class="section-header">
+            <div>
+                <h2>Sales History</h2>
+                <p>View and manage recorded transactions.</p>
+            </div>
+        </div>
+
+        <div class="sales-history-toolbar">
+
+            <input
+                type="text"
+                id="salesSearch"
+                placeholder="Search by receipt number or customer..."
+            >
+
+            <select id="salesPaymentFilter">
+                <option value="all">All Payment Methods</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="POS">POS</option>
+                <option value="Card">Card</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="sales-date-filter">
+                <label for="salesStartDate">From</label>
+                <input type="date" id="salesStartDate">
+
+                <label for="salesEndDate">To</label>
+                <input type="date" id="salesEndDate">
+
+                <button type="button" id="applySalesDateFilter">Apply</button>
+                <button type="button" id="resetSalesDateFilter">Reset</button>
+            </div>
+            <button type="button" id="exportSalesBtn" class="btn-primary">Export Sales</button>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="sales-table">
+
+                <thead>
+                    <tr>
+                        <th>Receipt No.</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Payment Method</th>
+                        <th>Total Amount</th>
+                        <th>Profit</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="salesTableBody">
+                    <tr>
+                        <td colspan="8">No sales recorded yet.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+            <div class="sales-pagination">
+                <span id="salesPageInfo">Page 1 of 1</span>
+
+                <div class="pagination-buttons">
+                    <button id="salesPrevBtn" disabled>Previous</button>
+                    <button id="salesNextBtn" disabled>Next</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <footer class="dashboard-footer">
+            <p>© 2026 Inventra. Smarter Business. Bigger Growth.</p>
+            <span>Business Management System</span>
+        </footer>
+</main>
+
+  
+<div class="modal-overlay" id="stockAdjustmentModal" hidden>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Adjust Stock</h2>
+            <p>Record a change in product stock.</p>
+            <button type="button" id="closeStockModal">x</button>
+        </div>
+        <form id="stockAdjustmentForm">
+            <div class="form-group">
+                <label for="adjustProduct">Select Product</label>
+                <select id="adjustProduct" required>
+                    <option value="">Choose a product</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="adjustmentType">Adjustment Type</label>
+                <select id="adjustmentType" required>
+                    <option value="">Choose adjustment type</option>
+                    <option value="stock-In">Stock In</option>
+                    <option value="stock-Out">Stock Out</option>
+                    <option value="correction">Stock Correction</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="adjustmentQuantity">Quantity</label>
+                <input type="number"
+                id="adjustmentQuantity"
+                min="1"
+                step="1"
+                placeholder="Enter quantity" required>
+            </div>
+            <div class="form-group">
+                <label for="adjustmentNotes">Reason / Notes</label>
+                <textarea 
+                id="adjustmentNotes"
+                row="3"
+                placeholder="Explain why the stock is being adjusted..."></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelStockAdjustment">Cancel</button>
+                <button type="submit" class="primary-btn">Save Adjustment</button>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+
+<div class="modal-overlay" id="saleDetailsModal" hidden>
+    <div class="modal-content sale-details-modal">
+        <div class="modal-header">
+            <h2>Sale Details</h2>
+            <p>Complete transaction information</p>
+            <button type="button" id="closeSaleDetails" class="modal-close">&times;</button>
+        </div>
+        <div class="sale-details-body" id="saleDetailsContent"></div>
+
+        <div class="sale-details-footer">
+            <button type="button" id="closeSaleDetailsBtn" class="btn-secondary">Close</button>
+            <button type="button" id="printSaleReceiptBtn" close="btn-primary">Print Receipt</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/sales.js"></script>
+</body>
+</html>

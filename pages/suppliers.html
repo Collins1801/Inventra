@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your suppliers with Inventra inventory management.">
+
+    <title>Suppliers | Inventra</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/suppliers.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <h2>Inventra</h2>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="suppliers.html" class="nav-link active">
+                <span class="nav-icon">♧</span>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="expenses.html" class="nav-link">
+                <span class="nav-icon">₦</span>
+                <span>Expenses</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <h4>Grow Your Business</h4>
+                <p>Manage your inventory smarter with Inventra.</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">U</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <div>
+                    <span class="breadcrumb">Management / Suppliers</span>
+                    <h3>Suppliers</h3>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-search">
+                    <input type="search" placeholder="Search...">
+                </div>
+
+                <button type="button" class="notification-btn">
+                    ♧
+                </button>
+
+                <div class="topbar-date" id="currentDate"></div>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <section class="page-header">
+
+                <div>
+                    <h1>Suppliers</h1>
+                    <p>Manage your business suppliers and supplier information.</p>
+                </div>
+
+                <button type="button" id="addSupplierBtn">
+                    + Add Supplier
+                </button>
+
+            </section>
+
+            
+            <section class="stat-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Suppliers</p>
+                        <h2 id="totalSuppliers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Active Suppliers</p>
+                        <h2 id="activeSuppliers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>New Suppliers This Month</p>
+                        <h2 id="newSuppliers">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="content-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Supplier Directory</h2>
+                        <p>View and manage all your business suppliers.</p>
+                    </div>
+                </div>
+
+                <div class="table-controls">
+
+                    <input
+                        type="search"
+                        id="supplierSearch"
+                        placeholder="Search suppliers by name, contact, phone or email..."
+                    >
+
+                    <select id="supplierStatusFilter">
+                        <option value="all">All Suppliers</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supplier Name</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Date Added</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="suppliersTableBody">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+    
+        <footer class="dashboard-footer">
+            <p>© 2026 Inventra. Smarter Business. Bigger Growth.</p>
+            <span>Business Management System</span>
+        </footer>
+    </main>
+
+</div>
+
+<div class="modal-overlay" id="supplierModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="supplierModalTitle">Add Supplier</h2>
+
+            <button type="button" id="closeSupplierModal">&times;</button>
+        </div>
+
+        <form id="supplierForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="supplierName">Supplier Name *</label>
+                    <input type="text" id="supplierName" required placeholder="Enter supplier name">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierContactPerson">Contact Person</label>
+                    <input type="text" id="supplierContactPerson" placeholder="Contact person's name">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierPhone">Phone Number *</label>
+                    <input type="tel" id="supplierPhone" required placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierEmail">Email Address</label>
+                    <input type="email" id="supplierEmail" placeholder="Enter email address">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="supplierAddress">Address</label>
+                    <textarea id="supplierAddress" rows="3" placeholder="Enter supplier address"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="supplierNotes">Notes</label>
+                    <textarea id="supplierNotes" rows="3" placeholder="Additional information"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierStatus">Status</label>
+                    <select id="supplierStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelSupplierForm">Cancel</button>
+                <button type="submit" id="saveSupplierBtn">Save Supplier</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="modal-overlay" id="supplierProfileModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="supplierProfileTitle">Supplier Profile</h2>
+            <button type="button" id="closeSupplierProfile">&times;</button>
+        </div>
+
+        <div id="supplierProfileContent"></div>
+
+        <div class="form-actions">
+            <button type="button" id="closeSupplierProfileBtn">Close</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal-overlay" id="supplierProductsModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="supplierProductsTitle">Supplier Products</h2>
+            <button type="button" id="closeSupplierProducts">&times;</button>
+        </div>
+
+        <div id="supplierProductsContent"></div>
+
+        <div class="form-actions">
+            <button type="button" id="closeSupplierProductsBtn">Close</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/suppliers.js"></script>
+
+</body>
+</html>

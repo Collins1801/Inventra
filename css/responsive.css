@@ -1,0 +1,721 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+#app {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.main-content {
+    min-width: 0;
+    width: calc(100% - var(--sidebar-width));
+}
+
+.dashboard-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.stats-grid,
+.analytics-grid,
+.bottom-grid,
+.inventory-grid,
+.products-section,
+.dashboard-card,
+.stat-card,
+.table-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+@media (max-width: 1200px) {
+
+    :root {
+        --sidebar-width: 230px;
+    }
+
+    .dashboard-content {
+        padding: 26px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inventory-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inventory-card {
+        min-height: 250px;
+    }
+
+    .stat-card h2 {
+        overflow-wrap: anywhere;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    :root {
+        --sidebar-width: 200px;
+    }
+
+    .sidebar {
+        padding: 22px 12px;
+    }
+
+    .brand {
+        padding: 0 6px;
+    }
+
+    .brand span {
+        font-size: 20px;
+    }
+
+    .nav-link {
+        gap: 10px;
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+    }
+
+    .topbar {
+        padding: 16px 20px;
+        gap: 12px;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 180px;
+    }
+
+    .dashboard-content {
+        padding: 22px;
+    }
+
+    .page-header {
+        gap: 12px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .products-section,
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-container table {
+        min-width: 750px;
+    }
+
+    .products-toolbar,
+    .movement-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .products-toolbar input {
+        min-width: 0;
+    }
+
+    .movement-toolbar select {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --sidebar-width: 64px;
+    }
+
+    .sidebar {
+        width: 64px;
+        min-width: 64px;
+        padding: 28px 8px 16px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 28px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .brand span,
+    .sidebar-label,
+    .nav-link span:not(.nav-icon),
+    .sidebar-bottom {
+        display: none !important;
+    }
+
+    .sidebar-nav {
+        width: 100%;
+        align-items: center;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 12px 0;
+        gap: 0;
+    }
+
+    .nav-icon {
+        display: inline-block !important;
+        width: auto;
+        text-align: center;
+        font-size: 19px;
+    }
+
+    .main-content {
+        margin-left: 64px;
+        width: calc(100% - 64px);
+        min-width: 0;
+    }
+
+    .topbar {
+        min-height: 65px;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .topbar h2 {
+        font-size: 15px;
+    }
+
+    .breadcrumb {
+        font-size: 10px;
+    }
+
+    .topbar-right {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .search-box {
+        width: 150px;
+        max-width: 100%;
+        padding: 8px 10px;
+    }
+
+    .search-box input {
+        font-size: 11px;
+    }
+
+    .search-shortcut,
+    .topbar-date {
+        display: none;
+    }
+
+    .icon-button {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+    }
+
+    .dashboard-content {
+        padding: 18px 14px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .welcome-section,
+    .page-header,
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .welcome-section {
+        margin-bottom: 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+    }
+
+    .welcome-section p,
+    .page-header p,
+    .section-header p {
+        font-size: 12px;
+    }
+
+    .page-header {
+        margin-bottom: 22px;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .primary-button,
+    .primary-btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .stat-top {
+        font-size: 10px;
+        margin-bottom: 12px;
+        align-items: flex-start;
+    }
+
+    .stat-card h2,
+    .stat-info h2 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-description,
+    .stat-info span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-info p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-icon {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .analytics-grid,
+    .bottom-grid,
+    .inventory-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .dashboard-card,
+    .products-section {
+        padding: 15px;
+        margin-bottom: 16px;
+        width: 100%;
+    }
+
+    .card-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card-heading h3 {
+        font-size: 13px;
+    }
+
+    .card-heading p {
+        font-size: 10px;
+    }
+
+    .chart-placeholder {
+        height: 190px;
+    }
+
+    .inventory-placeholder {
+        padding: 20px 0;
+    }
+
+    .inventory-circle {
+        width: 135px;
+        height: 135px;
+    }
+
+    .inventory-circle::before {
+        width: 98px;
+        height: 98px;
+    }
+
+    .inventory-circle strong {
+        font-size: 21px;
+    }
+
+    .products-toolbar,
+    .movement-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .products-toolbar input,
+    .products-toolbar select,
+    .movement-toolbar input,
+    .movement-toolbar select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .products-toolbar input,
+    .products-toolbar select {
+        font-size: 12px;
+    }
+
+    .movement-toolbar input,
+    .movement-toolbar select {
+        height: 44px;
+        font-size: 12px;
+    }
+
+    .table-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-container table {
+        width: 100%;
+        min-width: 700px;
+    }
+
+    .table-container th {
+        font-size: 11px;
+        padding: 12px 10px;
+    }
+
+    .table-container td {
+        font-size: 12px;
+        padding: 12px 10px;
+    }
+
+    .movement-pagination {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .pagination-buttons {
+        width: 100%;
+    }
+
+    .pagination-buttons button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Footer */
+    .dashboard-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 22px;
+    }
+
+    #stockAdjustmentModal {
+        padding: 12px;
+        align-items: center;
+    }
+
+    #stockAdjustmentModal .modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 18px;
+    }
+
+    #stockAdjustmentModal .modal-header {
+        gap: 12px;
+    }
+
+    #stockAdjustmentModal .modal-header h2 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    #stockAdjustmentModal .form-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    #stockAdjustmentModal .form-actions button {
+        width: 100%;
+    }
+
+    .form-grid,
+    .modal-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    :root {
+        --sidebar-width: 58px;
+    }
+
+    .sidebar {
+        width: 58px;
+        min-width: 58px;
+        padding: 15px 5px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .nav-link {
+        width: 44px;
+        min-height: 44px;
+    }
+
+    .nav-icon {
+        font-size: 18px;
+    }
+
+    .main-content {
+        margin-left: 58px;
+        width: calc(100% - 58px);
+    }
+
+    .topbar {
+        padding: 10px 11px;
+        min-height: 58px;
+    }
+
+    .topbar h2 {
+        font-size: 13px;
+    }
+
+    .search-box {
+        width: 120px;
+        padding: 7px 8px;
+        gap: 6px;
+    }
+
+    .search-box input {
+        font-size: 10px;
+    }
+
+    .icon-button {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .dashboard-content {
+        padding: 15px 10px;
+    }
+
+    .welcome-section h1 {
+        font-size: 17px;
+    }
+
+    .welcome-section p {
+        font-size: 11px;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 11px;
+        border-radius: 11px;
+    }
+
+    .stat-card h2,
+    .stat-info h2 {
+        font-size: 16px;
+    }
+
+    .stat-top {
+        font-size: 9px;
+        gap: 5px;
+    }
+
+    .stat-description,
+    .stat-info span {
+        font-size: 9px;
+    }
+
+    .stat-info p {
+        font-size: 10px;
+    }
+
+    .dashboard-card,
+    .products-section {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .card-heading h3,
+    .section-header h2 {
+        font-size: 12px;
+    }
+
+    .chart-placeholder {
+        height: 165px;
+    }
+
+    .primary-button,
+    .primary-btn {
+        width: 100%;
+        text-align: center;
+        padding: 11px 12px;
+    }
+
+    .products-toolbar input,
+    .products-toolbar select,
+    .movement-toolbar input,
+    .movement-toolbar select {
+        font-size: 11px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .table-container table {
+        min-width: 650px;
+    }
+
+    .movement-pagination p {
+        font-size: 11px;
+    }
+
+    .pagination-buttons button {
+        font-size: 11px;
+        padding: 0 10px;
+    }
+
+    .dashboard-footer {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .dashboard-content {
+        padding: 12px 8px;
+    }
+
+    .topbar {
+        padding: 9px 8px;
+    }
+
+    .search-box {
+        width: 100px;
+    }
+
+    .stats-grid {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 9px;
+    }
+
+    .stat-card h2,
+    .stat-info h2 {
+        font-size: 14px;
+    }
+
+    .stat-top {
+        font-size: 8px;
+    }
+
+    .stat-icon {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+
+    .dashboard-card,
+    .products-section {
+        padding: 10px;
+    }
+}
+
