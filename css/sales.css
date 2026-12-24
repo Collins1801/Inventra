@@ -1150,3 +1150,62 @@
         font-size: 11px;
     }
 }
+
+@media (max-width: 650px) {
+
+    .sales-history-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .sales-history-toolbar > input,
+    .sales-history-toolbar > select,
+    .sales-history-toolbar > button {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .sales-date-filter {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .sales-date-filter label {
+        white-space: nowrap;
+    }
+
+    .sales-date-filter input[type="date"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #applySalesDateFilter,
+    #resetSalesDateFilter {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    #exportSalesBtn {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+}
+
