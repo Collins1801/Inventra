@@ -801,8 +801,6 @@ document.getElementById("reportNextPage").addEventListener("click", () => {
 
         // INITIALIZE
 
-        reportEndDate.value = new Date().toISOString().split("T")[0];
-
         generateReport();
 
     }
